@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Hermes simulated infrastructure metrics
+  # The simulator runs a Prometheus exporter on port 8100
+  - job_name: hermes_simulator
+    static_configs:
+      - targets: ['host.docker.internal:8100']
+    # If running everything locally (no Docker for Hermes):
+    # - targets: ['localhost:8100']

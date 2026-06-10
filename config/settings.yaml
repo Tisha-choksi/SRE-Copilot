@@ -1,0 +1,32 @@
+agent:
+  model: claude-sonnet-4-6
+  max_turns: 20
+  temperature: 0  # Deterministic for incident response
+
+monitoring:
+  interval_seconds: 30
+  alert_thresholds:
+    cpu_percent: 85
+    memory_percent: 85
+    error_rate: 0.05       # 5% error rate
+    latency_ms: 2000       # 2 second P99
+
+services:
+  - api-gateway
+  - auth-service
+  - user-service
+  - payment-service
+  - notification-service
+  - database
+
+memory:
+  db_path: data/incidents.db
+  max_incidents_returned: 5
+
+remediation:
+  # Services where rollback is preferred over restart
+  prefer_rollback:
+    - payment-service
+    - database
+  # Max replicas when scaling up
+  max_replicas: 10
